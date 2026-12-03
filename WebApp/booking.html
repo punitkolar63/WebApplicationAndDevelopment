@@ -7,7 +7,6 @@
     <title>IPL 2026 - Book Tickets</title>
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
-
 <body>
 
     <!-- Navigation Bar -->
@@ -24,12 +23,10 @@
 
     <!-- Booking Form -->
     <section id="booking">
-
         <h2>IPL 2026 Ticket Booking</h2>
 
         <form id="bookingForm">
 
-            <!-- Personal Information -->
             <fieldset>
                 <legend>Personal Information</legend>
 
@@ -65,14 +62,13 @@
                     pattern="[6-9][0-9]{9}"
                     minlength="10"
                     maxlength="10"
-                    title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."
+                    title="Enter a valid 10-digit Indian mobile number."
                     required
                 >
             </fieldset>
 
             <br>
 
-            <!-- Match Details -->
             <fieldset>
                 <legend>Match Details</legend>
 
@@ -102,52 +98,34 @@
                     min="1"
                     max="10"
                     placeholder="Enter number of tickets"
-                    title="You can book between 1 and 10 tickets."
+                    title="Book between 1 and 10 tickets."
                     required
                 >
             </fieldset>
 
             <br>
 
-            <!-- Additional Preferences -->
             <fieldset>
                 <legend>Additional Preferences</legend>
 
                 <p><strong>Preferred Seating:</strong></p>
 
-                <input
-                    type="radio"
-                    id="front"
-                    name="seating"
-                    value="Front"
-                >
+                <input type="radio" id="front" name="seating" value="Front">
                 <label for="front">Front Seating</label>
 
-                <input
-                    type="radio"
-                    id="middle"
-                    name="seating"
-                    value="Middle"
-                >
+                <input type="radio" id="middle" name="seating" value="Middle">
                 <label for="middle">Middle Seating</label>
 
-                <input
-                    type="radio"
-                    id="back"
-                    name="seating"
-                    value="Back"
-                >
+                <input type="radio" id="back" name="seating" value="Back">
                 <label for="back">Back Seating</label>
             </fieldset>
 
             <br>
 
-            <!-- Buttons -->
             <button type="submit">Submit Booking</button>
             <button type="reset">Reset Form</button>
 
         </form>
-
     </section>
 
     <!-- Footer -->
@@ -156,60 +134,6 @@
         <p>Enjoy the excitement of IPL cricket!</p>
     </footer>
 
-    <!-- JavaScript Validation -->
-    <script>
-
-        const form = document.getElementById("bookingForm");
-
-        // Custom validation popup messages
-        form.addEventListener("invalid", function(event) {
-
-            const field = event.target;
-
-            if (field.validity.valueMissing) {
-                field.setCustomValidity("Please fill out this field or select an option.");
-            }
-            else if (field.validity.typeMismatch) {
-                field.setCustomValidity("Please enter a valid email address.");
-            }
-            else if (field.validity.patternMismatch) {
-                field.setCustomValidity(field.title);
-            }
-            else if (field.validity.tooShort) {
-                field.setCustomValidity("Please enter the required minimum number of characters.");
-            }
-            else if (field.validity.rangeUnderflow) {
-                field.setCustomValidity("Minimum value allowed is 1 ticket.");
-            }
-            else if (field.validity.rangeOverflow) {
-                field.setCustomValidity("Maximum value allowed is 10 tickets.");
-            }
-
-        }, true);
-
-        // Clear custom message when user edits the field
-        form.addEventListener("input", function(event) {
-            event.target.setCustomValidity("");
-        });
-
-        form.addEventListener("change", function(event) {
-            event.target.setCustomValidity("");
-        });
-
-        // Successful submission popup
-        form.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            if (form.checkValidity()) {
-                alert("Congratulations! Your IPL ticket booking form has been submitted successfully.");
-
-                form.reset();
-            }
-
-        });
-
-    </script>
-
+    <script src="../JS/app.js"></script>
 </body>
 </html>
