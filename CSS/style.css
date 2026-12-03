@@ -1,0 +1,345 @@
+
+/* ===== CSS VARIABLES ===== */
+:root {
+    --primary: #111827;
+    --secondary: #dc2626;
+    --accent: #facc15;
+    --background: #f3f4f6;
+    --text: #1f2937;
+    --white: #ffffff;
+}
+
+/* ===== GENERAL STYLING ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h2 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+/* ===== NAVIGATION BAR ===== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--primary);
+}
+
+nav {
+    min-height: 70px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav h1 {
+    color: var(--accent);
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+/* ===== HERO SECTION ===== */
+#home {
+    min-height: 400px;
+    background: linear-gradient(135deg, #111827, #dc2626);
+    color: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#home h2 {
+    color: var(--white);
+    font-size: 42px;
+}
+
+#home p {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+#home a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: var(--accent);
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+#home a:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+/* ===== ABOUT SECTION ===== */
+#about {
+    background: var(--white);
+    text-align: center;
+}
+
+#about p {
+    max-width: 800px;
+    margin: 10px auto;
+    font-size: 17px;
+}
+
+/* ===== MATCH SCHEDULE ===== */
+#matches {
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+caption {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: var(--primary);
+    color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+    background: #e5e7eb;
+}
+
+tbody tr:hover {
+    background: #fee2e2;
+}
+
+/* ===== TEAM FILTER ===== */
+#team-filter {
+    background: var(--white);
+    text-align: center;
+}
+
+label {
+    display: inline-block;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: var(--white);
+    font-size: 15px;
+    max-width: 100%;
+}
+
+/* ===== BOOKING FORM ===== */
+#booking {
+    background: #e5e7eb;
+}
+
+form {
+    max-width: 650px;
+    margin: auto;
+}
+
+fieldset {
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 25px;
+    background: var(--white);
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--secondary);
+    border-color: var(--secondary);
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 12px 25px;
+    background: var(--secondary);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ===== BOOKING SUMMARY ===== */
+#my-bookings {
+    background: var(--white);
+}
+
+#my-bookings article {
+    max-width: 550px;
+    margin: auto;
+    padding: 25px;
+    background: var(--background);
+    border-left: 5px solid var(--secondary);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#my-bookings h3 {
+    margin-bottom: 15px;
+    color: var(--secondary);
+}
+
+/* ===== GUIDELINES ===== */
+#guidelines {
+    background: var(--background);
+}
+
+#guidelines ul {
+    max-width: 700px;
+    margin: auto;
+    padding-left: 25px;
+}
+
+#guidelines li {
+    padding: 8px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #home h2 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 35px 5%;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #home h2 {
+        font-size: 25px;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+}
