@@ -9,14 +9,16 @@
 </head>
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <header>
         <nav>
             <h1>IPL 2026</h1>
+
             <ul>
+                <li><a href="#home">Home</a></li>
                 <li><a href="#matches">Matches</a></li>
-                <li><a href="booking.html?book=1#booking">Book Ticket</a></li>
-                <li><a href="#my-bookings">My Bookings</a></li>
+                <li><a href="booking.html">Book Ticket</a></li>
+                <li><a href="#about">About IPL</a></li>
                 <li><a href="#guidelines">Guidelines</a></li>
             </ul>
         </nav>
@@ -27,16 +29,19 @@
         <h2>Indian Premier League 2026</h2>
         <p>Experience the excitement of cricket live!</p>
         <p>Book your tickets and support your favourite team.</p>
-        <a href="#matches">Explore Matches</a>
+
+        <a href="#matches" class="hero-button">Explore Matches</a>
     </section>
 
-    <!-- About IPL -->
+    <!-- About Section -->
     <section id="about">
         <h2>About IPL 2026</h2>
+
         <p>
             The Indian Premier League is a professional cricket tournament
             featuring exciting matches between teams representing different cities.
         </p>
+
         <p>
             Enjoy thrilling cricket, unforgettable moments and live stadium action.
         </p>
@@ -48,6 +53,7 @@
 
         <table>
             <caption>Upcoming IPL Matches</caption>
+
             <thead>
                 <tr>
                     <th>Match No.</th>
@@ -61,34 +67,24 @@
             <tbody>
                 <tr>
                     <td>1</td>
-                    <td>RCB vs CSK</td>
+                    <td>RCB vs MI</td>
                     <td>10 April 2026</td>
                     <td>Bengaluru</td>
-                    <td><a href="booking.html?book=1#booking">Book Now</a></td>
+                    <td>
+                        <a href="booking.html?match=rcb-mi&book=1"
+                           class="book-button">Book Now</a>
+                    </td>
                 </tr>
 
                 <tr>
                     <td>2</td>
-                    <td>MI vs KKR</td>
+                    <td>CSK vs KKR</td>
                     <td>12 April 2026</td>
-                    <td>Mumbai</td>
-                    <td><a href="booking.html?book=1#booking">Book Now</a></td>
-                </tr>
-
-                <tr>
-                    <td>3</td>
-                    <td>GT vs RR</td>
-                    <td>15 April 2026</td>
-                    <td>Ahmedabad</td>
-                    <td><a href="booking.html?book=1#booking">Book Now</a></td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>SRH vs DC</td>
-                    <td>18 April 2026</td>
-                    <td>Hyderabad</td>
-                    <td><a href="booking.html?book=1#booking">Book Now</a></td>
+                    <td>Chennai</td>
+                    <td>
+                        <a href="booking.html?match=csk-kkr&book=1"
+                           class="book-button">Book Now</a>
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -97,52 +93,37 @@
     <!-- Team Filter -->
     <section id="team-filter">
         <h2>Find Your Favourite Team</h2>
-        <label for="team">Select Your Team:</label>
 
-        <select id="team" name="team">
-            <option value="">-- Select Team --</option>
+        <label for="teamFilter">Select Your Team:</label>
+
+        <select id="teamFilter">
+            <option value="all">All Teams</option>
             <option value="RCB">Royal Challengers Bengaluru</option>
-            <option value="CSK">Chennai Super Kings</option>
             <option value="MI">Mumbai Indians</option>
+            <option value="CSK">Chennai Super Kings</option>
             <option value="KKR">Kolkata Knight Riders</option>
-            <option value="GT">Gujarat Titans</option>
-            <option value="RR">Rajasthan Royals</option>
-            <option value="SRH">Sunrisers Hyderabad</option>
-            <option value="DC">Delhi Capitals</option>
         </select>
     </section>
 
-    <!-- Booking Section -->
-    <section id="booking">
+    <!-- Booking Link -->
+    <section id="booking-link">
         <h2>Book Your IPL Tickets</h2>
-        <p style="text-align:center;">
-            Ready to experience live IPL action?
+
+        <p>
+            Select your favourite match and book your tickets.
         </p>
 
-        <div style="text-align:center; margin-top:20px;">
-            <a href="booking.html?book=1#booking">
-                <button type="button">Book Tickets Now</button>
+        <div class="center-button">
+            <a href="booking.html?book=1" class="book-button">
+                Book Tickets Now
             </a>
         </div>
-    </section>
-
-    <!-- Booking Summary -->
-    <section id="my-bookings">
-        <h2>Booking Summary</h2>
-
-        <article>
-            <h3>Your Booking Details</h3>
-            <p><strong>Name:</strong> Sample User</p>
-            <p><strong>Match:</strong> RCB vs CSK</p>
-            <p><strong>Stand:</strong> Premium Stand</p>
-            <p><strong>Tickets:</strong> 2</p>
-            <p><strong>Status:</strong> Sample Booking</p>
-        </article>
     </section>
 
     <!-- Guidelines -->
     <section id="guidelines">
         <h2>Ticket Booking Guidelines</h2>
+
         <ul>
             <li>Enter correct personal information.</li>
             <li>Provide a valid email address and phone number.</li>
@@ -160,5 +141,6 @@
     </footer>
 
     <script src="../JS/app.js"></script>
+
 </body>
 </html>

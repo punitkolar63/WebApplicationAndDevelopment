@@ -1,4 +1,5 @@
-/* ===== CSS VARIABLES ===== */
+
+/* CSS VARIABLES */
 :root {
     --primary: #111827;
     --secondary: #dc2626;
@@ -8,7 +9,7 @@
     --white: #ffffff;
 }
 
-/* ===== GENERAL STYLING ===== */
+/* GENERAL STYLING */
 * {
     margin: 0;
     padding: 0;
@@ -33,7 +34,7 @@ section {
     padding: 50px 8%;
 }
 
-/* ===== NAVIGATION BAR ===== */
+/* NAVIGATION */
 header {
     position: sticky;
     top: 0;
@@ -74,7 +75,7 @@ nav ul li a:hover {
     color: var(--accent);
 }
 
-/* ===== HERO SECTION ===== */
+/* HERO SECTION */
 #home {
     min-height: 400px;
     background: linear-gradient(135deg, #111827, #dc2626);
@@ -96,7 +97,7 @@ nav ul li a:hover {
     margin: 8px 0;
 }
 
-#home a {
+.hero-button {
     display: inline-block;
     margin-top: 20px;
     padding: 12px 25px;
@@ -108,12 +109,12 @@ nav ul li a:hover {
     transition: 0.3s;
 }
 
-#home a:hover {
+.hero-button:hover {
     background: var(--white);
     transform: translateY(-3px);
 }
 
-/* ===== ABOUT SECTION ===== */
+/* ABOUT SECTION */
 #about {
     background: var(--white);
     text-align: center;
@@ -125,7 +126,7 @@ nav ul li a:hover {
     font-size: 17px;
 }
 
-/* ===== MATCH SCHEDULE ===== */
+/* MATCH SCHEDULE */
 #matches {
     text-align: center;
 }
@@ -163,7 +164,23 @@ tbody tr:hover {
     background: #fee2e2;
 }
 
-/* ===== TEAM FILTER ===== */
+/* BOOK BUTTON */
+.book-button {
+    display: inline-block;
+    padding: 9px 16px;
+    background: var(--secondary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.book-button:hover {
+    background: var(--primary);
+}
+
+/* TEAM FILTER */
 #team-filter {
     background: var(--white);
     text-align: center;
@@ -176,6 +193,7 @@ label {
 }
 
 select {
+    width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -184,7 +202,7 @@ select {
     max-width: 100%;
 }
 
-/* ===== BOOKING FORM ===== */
+/* BOOKING FORM */
 #booking {
     background: #e5e7eb;
 }
@@ -212,7 +230,7 @@ form label {
     margin-bottom: 5px;
 }
 
-input {
+form input:not([type="radio"]) {
     width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
@@ -226,7 +244,18 @@ input:focus, select:focus {
     border-color: var(--secondary);
 }
 
-/* ===== BUTTONS ===== */
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.radio-label input {
+    width: auto;
+    margin: 0;
+}
+
+/* BUTTONS */
 button {
     padding: 12px 25px;
     background: var(--secondary);
@@ -237,6 +266,7 @@ button {
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
+    margin: 5px 3px 5px 0;
 }
 
 button:hover {
@@ -244,31 +274,54 @@ button:hover {
     transform: translateY(-2px);
 }
 
-/* ===== BOOKING SUMMARY ===== */
-#my-bookings {
-    background: var(--white);
+/* BOOKING SUMMARY */
+#summary {
+    background: var(--background);
 }
 
-#my-bookings article {
+.summary-card {
     max-width: 550px;
     margin: auto;
     padding: 25px;
-    background: var(--background);
+    background: var(--white);
     border-left: 5px solid var(--secondary);
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-#my-bookings h3 {
-    margin-bottom: 15px;
+.summary-card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.summary-card p {
+    margin: 6px 0;
+}
+
+.summary-card hr {
+    margin: 15px 0;
+}
+
+.total-price {
     color: var(--secondary);
 }
 
-/* ===== GUIDELINES ===== */
-#guidelines {
-    background: var(--background);
+.summary-note {
+    margin-top: 10px !important;
+    color: #666;
 }
 
+/* BOOKING LINK */
+#booking-link {
+    background: var(--white);
+    text-align: center;
+}
+
+.center-button {
+    margin-top: 20px;
+}
+
+/* GUIDELINES */
 #guidelines ul {
     max-width: 700px;
     margin: auto;
@@ -279,7 +332,7 @@ button:hover {
     padding: 8px;
 }
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 footer {
     background: var(--primary);
     color: var(--white);
@@ -291,8 +344,9 @@ footer p {
     margin: 5px;
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
+/* RESPONSIVE DESIGN */
 @media (max-width: 768px) {
+
     nav {
         flex-direction: column;
         text-align: center;
@@ -321,6 +375,7 @@ footer p {
 }
 
 @media (max-width: 480px) {
+
     nav ul {
         flex-direction: column;
         gap: 10px;

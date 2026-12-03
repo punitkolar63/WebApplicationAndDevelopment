@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPL 2026 - Book Tickets</title>
+    <title>IPL 2026 Ticket Booking</title>
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <header>
         <nav>
             <h1>IPL 2026</h1>
+
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="index.html#matches">Matches</a></li>
@@ -27,6 +28,7 @@
 
         <form id="bookingForm">
 
+            <!-- Personal Information -->
             <fieldset>
                 <legend>Personal Information</legend>
 
@@ -49,7 +51,6 @@
                     id="email"
                     name="email"
                     placeholder="example@gmail.com"
-                    title="Please enter a valid email address."
                     required
                 >
 
@@ -69,55 +70,64 @@
 
             <br>
 
+            <!-- Match Details -->
             <fieldset>
                 <legend>Match Details</legend>
 
-                <label for="match">Select Match:</label>
-                <select id="match" name="match" required>
+                <label for="matchSelect">Select Match:</label>
+
+                <select id="matchSelect" name="match" required>
                     <option value="">-- Select a Match --</option>
-                    <option value="RCB vs CSK">RCB vs CSK</option>
-                    <option value="MI vs KKR">MI vs KKR</option>
-                    <option value="GT vs RR">GT vs RR</option>
-                    <option value="SRH vs DC">SRH vs DC</option>
+                    <option value="rcb-mi">RCB vs MI</option>
+                    <option value="csk-kkr">CSK vs KKR</option>
                 </select>
 
-                <label for="stand">Stand Category:</label>
-                <select id="stand" name="stand" required>
+                <label for="standSelect">Stand Category:</label>
+
+                <select id="standSelect" name="stand" required>
                     <option value="">-- Select Stand --</option>
-                    <option value="General">General Stand</option>
-                    <option value="Premium">Premium Stand</option>
-                    <option value="VIP">VIP Stand</option>
-                    <option value="Corporate">Corporate Box</option>
+                    <option value="general">General</option>
+                    <option value="premium">Premium</option>
+                    <option value="vip">VIP</option>
                 </select>
 
-                <label for="tickets">Number of Tickets:</label>
+                <label for="ticketQuantity">Number of Tickets:</label>
+
                 <input
                     type="number"
-                    id="tickets"
+                    id="ticketQuantity"
                     name="tickets"
                     min="1"
                     max="10"
-                    placeholder="Enter number of tickets"
-                    title="Book between 1 and 10 tickets."
+                    value="1"
                     required
                 >
+
             </fieldset>
 
             <br>
 
+            <!-- Seating Preferences -->
             <fieldset>
                 <legend>Additional Preferences</legend>
 
                 <p><strong>Preferred Seating:</strong></p>
 
-                <input type="radio" id="front" name="seating" value="Front">
-                <label for="front">Front Seating</label>
+                <label class="radio-label">
+                    <input type="radio" name="seating" value="Front">
+                    Front Seating
+                </label>
 
-                <input type="radio" id="middle" name="seating" value="Middle">
-                <label for="middle">Middle Seating</label>
+                <label class="radio-label">
+                    <input type="radio" name="seating" value="Middle">
+                    Middle Seating
+                </label>
 
-                <input type="radio" id="back" name="seating" value="Back">
-                <label for="back">Back Seating</label>
+                <label class="radio-label">
+                    <input type="radio" name="seating" value="Back">
+                    Back Seating
+                </label>
+
             </fieldset>
 
             <br>
@@ -128,6 +138,48 @@
         </form>
     </section>
 
+    <!-- Live Booking Summary -->
+    <section id="summary">
+        <h2>Booking Summary</h2>
+
+        <article class="summary-card">
+
+            <h3>Selected Booking Details</h3>
+
+            <p>
+                <strong>Match:</strong>
+                <span id="summaryMatch">Not selected</span>
+            </p>
+
+            <p>
+                <strong>Stand:</strong>
+                <span id="summaryStand">Not selected</span>
+            </p>
+
+            <p>
+                <strong>Tickets:</strong>
+                <span id="summaryQuantity">1</span>
+            </p>
+
+            <p>
+                <strong>Price per Ticket:</strong>
+                <span id="summaryPrice">₹0</span>
+            </p>
+
+            <hr>
+
+            <h3 class="total-price">
+                Total Price:
+                <span id="summaryTotal">₹0</span>
+            </h3>
+
+            <p class="summary-note">
+                Price updates automatically when you change your selection.
+            </p>
+
+        </article>
+    </section>
+
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 IPL Ticket Booking. All Rights Reserved.</p>
@@ -135,5 +187,6 @@
     </footer>
 
     <script src="../JS/app.js"></script>
+
 </body>
 </html>
