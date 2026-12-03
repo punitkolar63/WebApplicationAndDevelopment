@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL 2026 - Book Tickets</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h1>IPL 2026</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#matches">Matches</a></li>
+                <li><a href="booking.html">Book Ticket</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Booking Form -->
+    <section id="booking">
+
+        <h2>IPL 2026 Ticket Booking</h2>
+
+        <form id="bookingForm">
+
+            <!-- Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="name">Full Name:</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    minlength="3"
+                    maxlength="50"
+                    pattern="[A-Za-z ]{3,50}"
+                    title="Name must contain 3 to 50 letters."
+                    required
+                >
+
+                <label for="email">Email Address:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    title="Please enter a valid email address."
+                    required
+                >
+
+                <label for="phone">Phone Number:</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    minlength="10"
+                    maxlength="10"
+                    title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."
+                    required
+                >
+            </fieldset>
+
+            <br>
+
+            <!-- Match Details -->
+            <fieldset>
+                <legend>Match Details</legend>
+
+                <label for="match">Select Match:</label>
+                <select id="match" name="match" required>
+                    <option value="">-- Select a Match --</option>
+                    <option value="RCB vs CSK">RCB vs CSK</option>
+                    <option value="MI vs KKR">MI vs KKR</option>
+                    <option value="GT vs RR">GT vs RR</option>
+                    <option value="SRH vs DC">SRH vs DC</option>
+                </select>
+
+                <label for="stand">Stand Category:</label>
+                <select id="stand" name="stand" required>
+                    <option value="">-- Select Stand --</option>
+                    <option value="General">General Stand</option>
+                    <option value="Premium">Premium Stand</option>
+                    <option value="VIP">VIP Stand</option>
+                    <option value="Corporate">Corporate Box</option>
+                </select>
+
+                <label for="tickets">Number of Tickets:</label>
+                <input
+                    type="number"
+                    id="tickets"
+                    name="tickets"
+                    min="1"
+                    max="10"
+                    placeholder="Enter number of tickets"
+                    title="You can book between 1 and 10 tickets."
+                    required
+                >
+            </fieldset>
+
+            <br>
+
+            <!-- Additional Preferences -->
+            <fieldset>
+                <legend>Additional Preferences</legend>
+
+                <p><strong>Preferred Seating:</strong></p>
+
+                <input
+                    type="radio"
+                    id="front"
+                    name="seating"
+                    value="Front"
+                >
+                <label for="front">Front Seating</label>
+
+                <input
+                    type="radio"
+                    id="middle"
+                    name="seating"
+                    value="Middle"
+                >
+                <label for="middle">Middle Seating</label>
+
+                <input
+                    type="radio"
+                    id="back"
+                    name="seating"
+                    value="Back"
+                >
+                <label for="back">Back Seating</label>
+            </fieldset>
+
+            <br>
+
+            <!-- Buttons -->
+            <button type="submit">Submit Booking</button>
+            <button type="reset">Reset Form</button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 IPL Ticket Booking. All Rights Reserved.</p>
+        <p>Enjoy the excitement of IPL cricket!</p>
+    </footer>
+
+    <!-- JavaScript Validation -->
+    <script>
+
+        const form = document.getElementById("bookingForm");
+
+        // Custom validation popup messages
+        form.addEventListener("invalid", function(event) {
+
+            const field = event.target;
+
+            if (field.validity.valueMissing) {
+                field.setCustomValidity("Please fill out this field or select an option.");
+            }
+            else if (field.validity.typeMismatch) {
+                field.setCustomValidity("Please enter a valid email address.");
+            }
+            else if (field.validity.patternMismatch) {
+                field.setCustomValidity(field.title);
+            }
+            else if (field.validity.tooShort) {
+                field.setCustomValidity("Please enter the required minimum number of characters.");
+            }
+            else if (field.validity.rangeUnderflow) {
+                field.setCustomValidity("Minimum value allowed is 1 ticket.");
+            }
+            else if (field.validity.rangeOverflow) {
+                field.setCustomValidity("Maximum value allowed is 10 tickets.");
+            }
+
+        }, true);
+
+        // Clear custom message when user edits the field
+        form.addEventListener("input", function(event) {
+            event.target.setCustomValidity("");
+        });
+
+        form.addEventListener("change", function(event) {
+            event.target.setCustomValidity("");
+        });
+
+        // Successful submission popup
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (form.checkValidity()) {
+                alert("Congratulations! Your IPL ticket booking form has been submitted successfully.");
+
+                form.reset();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
