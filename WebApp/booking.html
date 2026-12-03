@@ -10,183 +10,126 @@
 <body>
 
     <!-- Navigation -->
-    <header>
-        <nav>
-            <h1>IPL 2026</h1>
-
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#matches">Matches</a></li>
-                <li><a href="booking.html">Book Ticket</a></li>
-            </ul>
+    <header class="navbar">
+        <h1>IPL 2026</h1>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="index.html#matches">Matches</a>
+            <a href="booking.html">Book Ticket</a>
         </nav>
     </header>
 
     <!-- Booking Form -->
-    <section id="booking">
+    <main class="section">
         <h2>IPL 2026 Ticket Booking</h2>
 
-        <form id="bookingForm">
+        <div class="booking-layout">
+            <form id="bookingForm">
 
-            <!-- Personal Information -->
-            <fieldset>
-                <legend>Personal Information</legend>
+                <fieldset>
+                    <legend>Personal Information</legend>
 
-                <label for="name">Full Name:</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your full name"
-                    minlength="3"
-                    maxlength="50"
-                    pattern="[A-Za-z ]{3,50}"
-                    title="Name must contain 3 to 50 letters."
-                    required
-                >
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name"
+                        placeholder="Enter your full name"
+                        minlength="3" maxlength="50"
+                        pattern="[A-Za-z ]{3,50}" required>
 
-                <label for="email">Email Address:</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="example@gmail.com"
-                    required
-                >
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="example@gmail.com" required>
 
-                <label for="phone">Phone Number:</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="Enter 10-digit mobile number"
-                    pattern="[6-9][0-9]{9}"
-                    minlength="10"
-                    maxlength="10"
-                    title="Enter a valid 10-digit Indian mobile number."
-                    required
-                >
-            </fieldset>
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone"
+                        placeholder="10-digit mobile number"
+                        pattern="[6-9][0-9]{9}" maxlength="10" required>
+                </fieldset>
 
-            <br>
+                <fieldset>
+                    <legend>Match Details</legend>
 
-            <!-- Match Details -->
-            <fieldset>
-                <legend>Match Details</legend>
+                    <label for="matchSelect">Select Match:</label>
+                    <select id="matchSelect" name="match" required>
+                        <option value="">-- Select Match --</option>
+                        <option value="rcb-mi">RCB vs MI</option>
+                        <option value="csk-kkr">CSK vs KKR</option>
+                    </select>
 
-                <label for="matchSelect">Select Match:</label>
+                    <label for="standSelect">Stand Category:</label>
+                    <select id="standSelect" name="stand" required>
+                        <option value="">-- Select Stand --</option>
+                        <option value="general">General</option>
+                        <option value="premium">Premium</option>
+                        <option value="vip">VIP</option>
+                    </select>
 
-                <select id="matchSelect" name="match" required>
-                    <option value="">-- Select a Match --</option>
-                    <option value="rcb-mi">RCB vs MI</option>
-                    <option value="csk-kkr">CSK vs KKR</option>
-                </select>
+                    <label for="ticketQuantity">Number of Tickets:</label>
+                    <input type="number" id="ticketQuantity"
+                        name="tickets" min="1" max="10"
+                        value="1" required>
+                </fieldset>
 
-                <label for="standSelect">Stand Category:</label>
+                <fieldset>
+                    <legend>Additional Preferences</legend>
+                    <p><strong>Preferred Seating:</strong></p>
 
-                <select id="standSelect" name="stand" required>
-                    <option value="">-- Select Stand --</option>
-                    <option value="general">General</option>
-                    <option value="premium">Premium</option>
-                    <option value="vip">VIP</option>
-                </select>
+                    <label class="radio-label">
+                        <input type="radio" name="seating" value="Front">
+                        Front Seating
+                    </label>
 
-                <label for="ticketQuantity">Number of Tickets:</label>
+                    <label class="radio-label">
+                        <input type="radio" name="seating" value="Middle">
+                        Middle Seating
+                    </label>
 
-                <input
-                    type="number"
-                    id="ticketQuantity"
-                    name="tickets"
-                    min="1"
-                    max="10"
-                    value="1"
-                    required
-                >
+                    <label class="radio-label">
+                        <input type="radio" name="seating" value="Back">
+                        Back Seating
+                    </label>
+                </fieldset>
 
-            </fieldset>
+                <button type="submit" class="btn">Submit Booking</button>
+                <button type="reset" class="btn">Reset Form</button>
+            </form>
 
-            <br>
+            <!-- Live Booking Summary -->
+            <article class="summary-card">
+                <h3>Booking Summary</h3>
 
-            <!-- Seating Preferences -->
-            <fieldset>
-                <legend>Additional Preferences</legend>
+                <p><strong>Match:</strong>
+                    <span id="summaryMatch">Not selected</span></p>
 
-                <p><strong>Preferred Seating:</strong></p>
+                <p><strong>Stand:</strong>
+                    <span id="summaryStand">Not selected</span></p>
 
-                <label class="radio-label">
-                    <input type="radio" name="seating" value="Front">
-                    Front Seating
-                </label>
+                <p><strong>Tickets:</strong>
+                    <span id="summaryQuantity">1</span></p>
 
-                <label class="radio-label">
-                    <input type="radio" name="seating" value="Middle">
-                    Middle Seating
-                </label>
+                <p><strong>Price per Ticket:</strong>
+                    <span id="summaryPrice">₹0</span></p>
 
-                <label class="radio-label">
-                    <input type="radio" name="seating" value="Back">
-                    Back Seating
-                </label>
+                <hr>
 
-            </fieldset>
+                <h3 class="total-price">
+                    Total: <span id="summaryTotal">₹0</span>
+                </h3>
 
-            <br>
+                <p class="summary-note">
+                    Price updates automatically when you change selections.
+                </p>
+            </article>
+        </div>
+    </main>
 
-            <button type="submit">Submit Booking</button>
-            <button type="reset">Reset Form</button>
+    <div id="toast" class="toast"></div>
 
-        </form>
-    </section>
-
-    <!-- Live Booking Summary -->
-    <section id="summary">
-        <h2>Booking Summary</h2>
-
-        <article class="summary-card">
-
-            <h3>Selected Booking Details</h3>
-
-            <p>
-                <strong>Match:</strong>
-                <span id="summaryMatch">Not selected</span>
-            </p>
-
-            <p>
-                <strong>Stand:</strong>
-                <span id="summaryStand">Not selected</span>
-            </p>
-
-            <p>
-                <strong>Tickets:</strong>
-                <span id="summaryQuantity">1</span>
-            </p>
-
-            <p>
-                <strong>Price per Ticket:</strong>
-                <span id="summaryPrice">₹0</span>
-            </p>
-
-            <hr>
-
-            <h3 class="total-price">
-                Total Price:
-                <span id="summaryTotal">₹0</span>
-            </h3>
-
-            <p class="summary-note">
-                Price updates automatically when you change your selection.
-            </p>
-
-        </article>
-    </section>
-
-    <!-- Footer -->
     <footer>
         <p>&copy; 2026 IPL Ticket Booking. All Rights Reserved.</p>
         <p>Enjoy the excitement of IPL cricket!</p>
     </footer>
 
     <script src="../JS/app.js"></script>
-
 </body>
 </html>

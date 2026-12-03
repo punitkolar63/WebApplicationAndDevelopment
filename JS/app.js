@@ -1,284 +1,134 @@
 
 // 1. Toast Notification
 function showToast(message) {
-
-    let toast = document.getElementById("toast");
-
-    if (!toast) {
-        toast = document.createElement("div");
-        toast.id = "toast";
-        document.body.appendChild(toast);
-    }
+    const toast = document.getElementById("toast");
+    if (!toast) return;
 
     toast.textContent = message;
-
-    toast.style.cssText = `
-        position: fixed;
-        bottom: 25px;
-        right: 25px;
-        background: #111827;
-        color: white;
-        padding: 15px 25px;
-        border-radius: 8px;
-        font-size: 15px;
-        z-index: 9999;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        opacity: 1;
-        transition: opacity 0.5s;
-    `;
-
+    toast.classList.add("show");
     clearTimeout(window.toastTimer);
-
-    window.toastTimer = setTimeout(function () {
-        toast.style.opacity = "0";
-
-        setTimeout(function () {
-            toast.remove();
-        }, 500);
-
-    }, 2500);
+    window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
 }
 
-
-// 2. DOM Content Loaded
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Booking Form Elements
+    // 2. Select HTML Elements
+    const teamFilter = document.getElementById("teamFilter");
+    const matchGrid = document.getElementById("matchGrid");
+    const viewToggle = document.getElementById("viewToggle");
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
     const bookingForm = document.getElementById("bookingForm");
     const matchSelect = document.getElementById("matchSelect");
     const standSelect = document.getElementById("standSelect");
     const ticketQuantity = document.getElementById("ticketQuantity");
 
-    // Booking Summary Elements
     const summaryMatch = document.getElementById("summaryMatch");
     const summaryStand = document.getElementById("summaryStand");
     const summaryQuantity = document.getElementById("summaryQuantity");
     const summaryPrice = document.getElementById("summaryPrice");
     const summaryTotal = document.getElementById("summaryTotal");
 
-    // Match Names
+    // 3. Hamburger Menu
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("open");
+        });
+
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navMenu.classList.remove("open"));
+        });
+    }
+
+    // 4. Team Filter
+    if (teamFilter && matchGrid) {
+        teamFilter.addEventListener("change", function () {
+            let count = 0;
+
+            matchGrid.querySelectorAll(".match-card").forEach(card => {
+                const teams = card.dataset.team.split(" ");
+                const show = teamFilter.value === "all" || teams.includes(teamFilter.value);
+                card.style.display = show ? "" : "none";
+                if (show) count++;
+            });
+
+            const message = document.getElementById("noMatches");
+            if (message) message.hidden = count !== 0;
+            showToast("Match filter updated");
+        });
+    }
+
+    // 5. Grid and List View
+    if (viewToggle && matchGrid) {
+        viewToggle.addEventListener("click", function () {
+            matchGrid.classList.toggle("list-view");
+            viewToggle.textContent = matchGrid.classList.contains("list-view")
+                ? "Switch to Grid View" : "Switch to List View";
+            showToast("Match layout changed");
+        });
+    }
+
+    // 6. Booking Prices
+    const ticketPrices = {
+        "rcb-mi": { general: 800, premium: 2000, vip: 5000 },
+        "csk-kkr": { general: 900, premium: 2200, vip: 5500 }
+    };
+
     const matchNames = {
         "rcb-mi": "RCB vs MI",
         "csk-kkr": "CSK vs KKR"
     };
 
-    // Stand Names
-    const standNames = {
-        general: "General",
-        premium: "Premium",
-        vip: "VIP"
-    };
+    // 7. Update Booking Summary
+    function updateBookingSummary() {
+        if (!matchSelect || !standSelect || !ticketQuantity) return;
 
-    // Ticket Prices
-    const ticketPrices = {
-        "rcb-mi": {
-            general: 800,
-            premium: 2000,
-            vip: 5000
-        },
-
-        "csk-kkr": {
-            general: 900,
-            premium: 2200,
-            vip: 5500
-        }
-    };
-
-
-    // 3. Update Booking Summary
-    function updateBookingSummary(showMessage = true) {
-
-        if (!matchSelect || !standSelect || !ticketQuantity) {
-            return;
-        }
-
-        const selectedMatch = matchSelect.value;
-        const selectedStand = standSelect.value;
-        const quantity = Number(ticketQuantity.value) || 0;
-
-        let price = 0;
-
-        if (selectedMatch && selectedStand) {
-            price = ticketPrices[selectedMatch]?.[selectedStand] || 0;
-        }
-
+        const m = matchSelect.value;
+        const s = standSelect.value;
+        const quantity = Math.min(10, Math.max(1, Number(ticketQuantity.value) || 1));
+        const price = ticketPrices[m]?.[s] || 0;
         const total = price * quantity;
 
-        // Update Match
-        if (summaryMatch) {
-            summaryMatch.textContent =
-                matchNames[selectedMatch] || "Not selected";
-        }
-
-        // Update Stand
-        if (summaryStand) {
-            summaryStand.textContent =
-                standNames[selectedStand] || "Not selected";
-        }
-
-        // Update Quantity
-        if (summaryQuantity) {
-            summaryQuantity.textContent = quantity;
-        }
-
-        // Update Price Per Ticket
-        if (summaryPrice) {
-            summaryPrice.textContent =
-                "₹" + price.toLocaleString("en-IN");
-        }
-
-        // Update Total Price
-        if (summaryTotal) {
-            summaryTotal.textContent =
-                "₹" + total.toLocaleString("en-IN");
-        }
-
-        if (showMessage) {
-            showToast("Booking summary updated!");
-        }
+        summaryMatch.textContent = matchNames[m] || "Not selected";
+        summaryStand.textContent = s ? s.charAt(0).toUpperCase() + s.slice(1) : "Not selected";
+        summaryQuantity.textContent = quantity;
+        summaryPrice.textContent = "₹" + price.toLocaleString("en-IN");
+        summaryTotal.textContent = "₹" + total.toLocaleString("en-IN");
     }
 
-
-    // 4. Match Dropdown Event
-    if (matchSelect) {
-        matchSelect.addEventListener("change", function () {
-            updateBookingSummary();
-        });
-    }
-
-
-    // 5. Stand Dropdown Event
-    if (standSelect) {
-        standSelect.addEventListener("change", function () {
-            updateBookingSummary();
-        });
-    }
-
-
-    // 6. Ticket Quantity Event
-    if (ticketQuantity) {
-
-        ticketQuantity.addEventListener("input", function () {
-            updateBookingSummary(false);
-        });
-
-        ticketQuantity.addEventListener("change", function () {
-            updateBookingSummary();
-        });
-    }
-
-
-    // 7. Initial Booking Summary
-    updateBookingSummary(false);
-
-
-    // 8. Preselect Match From Home Page
-    const params = new URLSearchParams(window.location.search);
-    const requestedMatch = params.get("match");
-
-    if (matchSelect && requestedMatch &&
-        Object.prototype.hasOwnProperty.call(matchNames, requestedMatch)) {
-
-        matchSelect.value = requestedMatch;
-        updateBookingSummary(false);
-    }
-
-
-    // 9. Welcome Message
-    if (params.get("book") === "1") {
-        showToast("Welcome! Select your IPL tickets.");
-
-        const bookingSection = document.getElementById("booking");
-
-        if (bookingSection) {
-            setTimeout(function () {
-                bookingSection.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }, 200);
-        }
-    }
-
-
-    // 10. Form Reset
+    // 8. Booking Events
     if (bookingForm) {
-
-        bookingForm.addEventListener("reset", function () {
-
-            setTimeout(function () {
-                updateBookingSummary(false);
-            }, 0);
-
+        [matchSelect, standSelect, ticketQuantity].forEach(element => {
+            element.addEventListener("change", updateBookingSummary);
+            element.addEventListener("input", updateBookingSummary);
         });
-    }
-
-
-    // 11. Form Submission
-    if (bookingForm) {
 
         bookingForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
-
             if (!bookingForm.checkValidity()) {
                 bookingForm.reportValidity();
                 return;
             }
-
-            updateBookingSummary(false);
-
-            showToast("Booking details confirmed!");
-
+            updateBookingSummary();
+            showToast("Booking confirmed successfully!");
         });
+
+        bookingForm.addEventListener("reset", () => {
+            setTimeout(updateBookingSummary, 0);
+        });
+
+        updateBookingSummary();
     }
 
-
-    // 12. Smooth Scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-
-            const target = document.querySelector(
-                link.getAttribute("href")
-            );
-
-            if (target) {
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
-        });
-    });
-
-
-    // 13. Team Filter
-    const teamFilter = document.getElementById("teamFilter");
-
-    if (teamFilter) {
-
-        teamFilter.addEventListener("change", function () {
-
-            const selectedTeam = teamFilter.value;
-
-            document.querySelectorAll("#matches tbody tr").forEach(function (row) {
-
-                const teams = row.cells[1].textContent;
-
-                if (
-                    selectedTeam === "all" ||
-                    teams.includes(selectedTeam)
-                ) {
-                    row.style.display = "";
-                } else {
-                    row.style.display = "none";
-                }
-
-            });
-        });
+    // 9. Preselect Match From URL
+    const params = new URLSearchParams(window.location.search);
+    if (matchSelect && Object.hasOwn(matchNames, params.get("match"))) {
+        matchSelect.value = params.get("match");
+        updateBookingSummary();
     }
 
+    if (params.get("book") === "1") {
+        showToast("Welcome! Select your IPL tickets.");
+    }
 });
